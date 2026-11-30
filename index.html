@@ -30,6 +30,7 @@ footer{border-top:1px solid #35465e;color:#bac8dc}
 .keys{display:flex;height:58px;gap:3px;margin-top:30px;max-width:420px}
 .keys span{flex:1;background:#dce8f5;border-radius:0 0 5px 5px}
 .keys span:nth-child(3n){background:#5b91af;height:65%}
+.counter{margin-top:24px;color:#9be6ff;font-size:20px;font-weight:700}
 </style>
 </head>
 <body>
@@ -50,6 +51,10 @@ footer{border-top:1px solid #35465e;color:#bac8dc}
 <p>Die Plattform für Keyboard-Sounds, Styles, Samples und eigene Musiksoftware.</p>
 <a class="cta" href="#software">Software entdecken</a>
 <a class="cta" href="https://my.hidrive.com/share/kawagjwdl2">Download</a>
+<p class="counter">
+Besucherzähler (Seitenaufrufe):
+<span id="visits" aria-live="polite">Wird geladen</span>
+</p>
 <div class="keys" aria-hidden="true">
 <span></span><span></span><span></span><span></span>
 <span></span><span></span><span></span><span></span>
@@ -81,5 +86,24 @@ footer{border-top:1px solid #35465e;color:#bac8dc}
 </section>
 </main>
 <footer>XIM-PA · Keyboard & Software</footer>
+<script>
+const counter = document.getElementById("visits");
+
+fetch("https://abacus.jasoncameron.dev/hit/xim-pa-20261130-k8m4/website", {
+  cache: "no-store",
+  credentials: "omit",
+  referrerPolicy: "no-referrer"
+})
+.then(response => {
+  if (!response.ok) throw new Error("Zähler nicht erreichbar");
+  return response.json();
+})
+.then(data => {
+  counter.textContent = Number(data.value).toLocaleString("de-DE");
+})
+.catch(() => {
+  counter.textContent = "Vorübergehend nicht verfügbar";
+});
+</script>
 </body>
 </html>
